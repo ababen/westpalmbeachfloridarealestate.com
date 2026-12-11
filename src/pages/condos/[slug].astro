@@ -16,6 +16,12 @@ export function getStaticPaths() {
 
 const { b } = Astro.props as { b: Building };
 const hood = neighborhoods.find((n) => n.slug === areaNeighborhood[b.area]);
+// New-construction buildings also tracked on South Florida Real Estate Voice (its development page slug).
+const sfrevSlug: Record<string, string> = {
+  olara: 'olara',
+  'mr-c-residences-west-palm-beach': 'mr-c-residences-west-palm-beach',
+};
+const sfrevUrl = sfrevSlug[b.slug] ? `https://southfloridarealestatevoice.com/developments/${sfrevSlug[b.slug]}` : undefined;
 const street = b.address.split(',')[0];
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.address}`)}`;
 const d = 0.006;
@@ -203,6 +209,14 @@ const description = `${b.name}${b.floors ? `, a ${b.floors}-story` : ', a'} ${is
             ))
           }
         </dl>
+        {
+          sfrevUrl && (
+            <p>
+              Following the construction? South Florida Real Estate Voice keeps a sourced{' '}
+              <a href={sfrevUrl}>fact sheet on {b.name}</a>, including its construction status.
+            </p>
+          )
+        }
 
         {
           b.amenities.length > 0 && (

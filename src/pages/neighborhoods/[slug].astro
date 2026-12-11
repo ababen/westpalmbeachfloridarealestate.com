@@ -16,6 +16,13 @@ const others = neighborhoods.filter((o) => o.slug !== n.slug).slice(0, 3);
 const condos = buildings.filter((b) => areaNeighborhood[b.area] === n.slug);
 const [from, to] = n.palette;
 const img = neighborhoodImage(n.slug);
+// Matching community pages on RentalsByChuk, for readers who want to rent here first.
+const rentalSlug: Record<string, string> = {
+  downtown: 'downtown-clematis',
+  'flamingo-park': 'flamingo-park',
+  'old-northwood': 'northwood',
+};
+const rentalUrl = rentalSlug[n.slug] ? `https://rentalsbychuk.com/communities/${rentalSlug[n.slug]}` : undefined;
 ---
 
 <Base
@@ -55,6 +62,14 @@ const img = neighborhoodImage(n.slug);
         <ul class="check-list">{n.highlights.map((h) => <li>{h}</li>)}</ul>
 
         <p class="best"><strong>Best for:</strong> {n.bestFor}</p>
+        {
+          rentalUrl && (
+            <p>
+              Want to rent here before you buy? See <a href={rentalUrl}>{n.name} rentals</a> on RentalsByChuk, with
+              current rent ranges and HOA lease rules.
+            </p>
+          )
+        }
       </article>
 
       <aside class="card sticky">
